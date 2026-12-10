@@ -1,0 +1,15 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

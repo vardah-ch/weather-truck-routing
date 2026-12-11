@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: weather-truck-routing
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "gunicorn routing_project.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        fromDatabase:
+          name: RENDER_EXTERNAL_HOSTNAME
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://${FRONTEND_DOMAIN}"
